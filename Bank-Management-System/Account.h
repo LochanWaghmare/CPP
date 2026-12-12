@@ -1,11 +1,15 @@
-#include<iostream>
-#include<string>
-class Account{
-    int acaNo;
+#pragma once
+#include <string>
+
+class Account {
+private:
+    int accNo;
     std::string name;
     double balance;
-    public:
-    int getaccno();
-    std::string getname();
-    double getbalance();
+
+public:
+    Account(int no, std::string n, double bal);
+    int getAccNo() const;
+    std::string getName();
+    double getBalance();
 };
