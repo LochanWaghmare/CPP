@@ -15,13 +15,13 @@ A Computer Graphics program demonstrating basic 2D transformations such as Trans
 
 **Transformations Covered:**
 - Translation
-- <img width="640" height="480" alt="graphics_h_2026_12_13_18_29" src="https://github.com/user-attachments/assets/16330473-d812-4734-bdef-b61dd0c738e3" />
+ <img width="640" height="480" alt="graphics_h_2026_12_13_18_29" src="https://github.com/user-attachments/assets/16330473-d812-4734-bdef-b61dd0c738e3" />
 - Scaling
-- <img width="640" height="480" alt="graphics_h_2026_12_13_21_37 (1)" src="https://github.com/user-attachments/assets/05a93e3f-81eb-41ab-b175-fdb00217507b" />
+<img width="640" height="480" alt="graphics_h_2026_12_13_21_37 (1)" src="https://github.com/user-attachments/assets/05a93e3f-81eb-41ab-b175-fdb00217507b" />
 - Rotation
-- <img width="640" height="480" alt="graphics_h_2026_12_13_21_37 (2)" src="https://github.com/user-attachments/assets/6700e911-d49d-4682-8757-974685b2a7ce" />
+<img width="640" height="480" alt="graphics_h_2026_12_13_21_37 (2)" src="https://github.com/user-attachments/assets/6700e911-d49d-4682-8757-974685b2a7ce" />
 - Reflection
-- <img width="640" height="480" alt="graphics_h_2026_12_13_21_38" src="https://github.com/user-attachments/assets/1fdfc368-00f9-435e-928e-210a002d53d9" />
+<img width="640" height="480" alt="graphics_h_2026_12_13_21_38" src="https://github.com/user-attachments/assets/1fdfc368-00f9-435e-928e-210a002d53d9" />
 
 ### 3. Line Drawing Algorithms
 
