@@ -1,7 +1,8 @@
 #pragma once
 #include <string>
 
-class Account {
+class Account
+{
 private:
     int accNo;
     std::string name;
@@ -10,6 +11,7 @@ private:
 public:
     Account(int no, std::string n, double bal);
     int getAccNo() const;
-    std::string getName();
-    double getBalance();
+    std::string getName() const;
+    double getBalance() const;
+    void display() const;
 };
