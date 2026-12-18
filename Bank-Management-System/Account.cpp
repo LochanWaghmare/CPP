@@ -26,3 +26,16 @@ void Account::display() const
     std::cout << "Name: " << name << std::endl;
     std::cout << "Balance: " << balance << std::endl;
 }
+
+void Account::deposit(double amount)
+{
+    if (amount > 0)
+    {
+        balance += amount;
+        std::cout << "Deposit successful. New balance: " << balance << std::endl;
+    }
+    else
+    {
+        std::cout << "Invalid amount. Deposit must be positive." << std::endl;
+    }
+}
