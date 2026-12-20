@@ -15,4 +15,5 @@ public:
     double getBalance() const;
     void display() const;
     void deposit(double amount);
+    void withdraw(double amount);
 };

@@ -7,6 +7,7 @@ Account::Account(int no, std::string n, double bal)
     name = n;
     balance = bal;
 }
+
 int Account::getAccNo() const
 {
     return accNo;
@@ -20,6 +21,7 @@ double Account::getBalance() const
 {
     return balance;
 }
+
 void Account::display() const
 {
     std::cout << "Account Number: " << accNo << std::endl;
@@ -37,5 +39,22 @@ void Account::deposit(double amount)
     else
     {
         std::cout << "Invalid amount. Deposit must be positive." << std::endl;
+    }
+}
+
+void Account::withdraw(double amount)
+{
+    if (amount > 0 && amount <= balance)
+    {
+        balance -= amount;
+        std::cout << "Withdrawal successful. New balance: " << balance << std::endl;
+    }
+    else if (!(amount > 0))
+    {
+        std::cout << "Invalid amount. Withdrawal must be positive." << std::endl;
+    }
+    else
+    {
+        std::cout << "Insufficient balance." << std::endl;
     }
 }
