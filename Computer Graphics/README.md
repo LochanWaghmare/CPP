@@ -39,3 +39,16 @@ A program demonstrating line drawing using two standard Computer Graphics algori
 - C++
 - Turbo C++
 - graphics.h
+
+
+### 4. Circle Drawing
+
+Demonstrates the midpoint circle drawing algorithm using symmetric points. 
+
+## Running the projects
+
+Use a C++ environment that supports graphics.h and conio.h. The programs use a BGI driver path in initgraph. Adjust that path to match your installation if needed.
+
+
+
+
