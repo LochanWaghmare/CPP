@@ -1,20 +1,18 @@
-#include <iostream>
-#include "Account.h"
+#include "SavingsAccount.h"
+#include "CurrentAccount.h"
 
 int main()
 {
-    Account account(1001, "Kanika", 5000.0);
-    account.withdraw(1000);
-    account.display();
+    SavingsAccount savings(1001, "Kanika", 5000, 4.5);
+    CurrentAccount current(1002, "Lochan", 8000, 2000);
 
-    account.withdraw(0);
-    account.display();
+    savings.deposit(1000);
+    savings.withdraw(500);
+    savings.display();
 
-    account.withdraw(5000);
-    account.display();
-
-    account.withdraw(4000);
-    account.display();
+    current.deposit(2000);
+    current.withdraw(1000);
+    current.display();
 
     return 0;
 }
