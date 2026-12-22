@@ -1,4 +1,5 @@
 #include <iostream>
+#include <limits>
 #include <string>
 
 using namespace std;
@@ -12,6 +13,19 @@ struct Book
 
 Book books[50];
 int countBook = 0;
+
+bool readInteger(int &value)
+{
+    if (cin >> value)
+        return true;
+    if (!cin.eof())
+    {
+        cin.clear();
+        cin.ignore(numeric_limits<streamsize>::max(), '\n');
+        cout << "Please enter a number.\n";
+    }
+    return false;
+}
 
 int searchBook(int id, int index)
 {
@@ -40,18 +54,34 @@ int main()
         cout << "7. Exit\n";
 
         cout << "\nEnter Your Choice: ";
-        cin >> choice;
+        if (!readInteger(choice))
+        {
+            if (cin.eof()) return 0;
+            continue;
+        }
 
         switch(choice)
         {
             case 1:
             {
+                if (countBook >= 50)
+                {
+                    cout << "Library is full!\n";
+                    break;
+                }
+                int id;
                 cout << "\nEnter Book ID: ";
-                cin >> books[countBook].id;
+                if (!readInteger(id)) break;
+                if (searchBook(id, 0) != -1)
+                {
+                    cout << "Book ID already exists!\n";
+                    break;
+                }
 
                 cout << "Enter Book Title: ";
-                cin >> books[countBook].title;
+                if (!getline(cin >> ws, books[countBook].title)) return 0;
 
+                books[countBook].id = id;
                 books[countBook].issued = false;
 
                 countBook++;
@@ -94,7 +124,7 @@ int main()
                 int id;
 
                 cout << "\nEnter Book ID to Search: ";
-                cin >> id;
+                if (!readInteger(id)) break;
 
                 int pos = searchBook(id, 0);
 
@@ -126,7 +156,7 @@ int main()
                 int id;
 
                 cout << "\nEnter Book ID to Issue: ";
-                cin >> id;
+                if (!readInteger(id)) break;
 
                 int pos = searchBook(id, 0);
 
@@ -152,7 +182,7 @@ int main()
                 int id;
 
                 cout << "\nEnter Book ID to Return: ";
-                cin >> id;
+                if (!readInteger(id)) break;
 
                 int pos = searchBook(id, 0);
 
@@ -178,7 +208,7 @@ int main()
                 int id;
 
                 cout << "\nEnter Book ID to Delete: ";
-                cin >> id;
+                if (!readInteger(id)) break;
 
                 int pos = searchBook(id, 0);
 

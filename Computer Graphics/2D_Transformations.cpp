@@ -66,13 +66,13 @@ void reflection() {
   line(250, 100, 200, 180);
   outtextxy(200, 200, "Original");
   setcolor(LIGHTGRAY);
-  line(100, 300, 500, 300);
-  outtextxy(450, 310, "X-axis");
+  line(100, 250, 500, 250);
+  outtextxy(450, 260, "X-axis");
   setcolor(YELLOW);
-  line(200, 420, 300, 420);
-  line(300, 420, 250, 500);
-  line(250, 500, 200, 420);
-  outtextxy(200, 520, "Reflection");
+  line(200, 320, 300, 320);
+  line(300, 320, 250, 400);
+  line(250, 400, 200, 320);
+  outtextxy(200, 420, "Reflection");
   getch();
 }
 int main() {

@@ -1,4 +1,5 @@
 #include <iostream>
+#include <limits>
 #include <string>
 
 using namespace std;
@@ -9,13 +10,20 @@ int main() {
     int choice;
 
     while (true) {
-        cout << "4--- TO-DO LIST ---\n";
+        cout << "--- TO-DO LIST ---\n";
         cout << "1. View Tasks\n";
         cout << "2. Add Task\n";
         cout << "3. Delete All Tasks\n";
         cout << "4. Exit\n";
         cout << "Enter your choice: ";
-        cin >> choice;
+        if (!(cin >> choice))
+        {
+            if (cin.eof()) return 0;
+            cin.clear();
+            cin.ignore(numeric_limits<streamsize>::max(), '\n');
+            cout << "Please enter a number.\n";
+            continue;
+        }
 
 switch (choice) {
             case 1:
@@ -31,8 +39,8 @@ switch (choice) {
 
             case 2:
                 if (taskCount < 20) {
-                    cout << "Enter task (use underscores like buy_milk): ";
-                    cin >> todoList[taskCount]; 
+                    cout << "Enter task: ";
+                    if (!getline(cin >> ws, todoList[taskCount])) return 0;
                     taskCount++; 
                     cout << "Task added successfully!\n";
                 } else {

@@ -2,6 +2,8 @@
 #include <conio.h>
 #include <stdio.h>
 #include <math.h>
+#include <cmath>
+#include <cstdlib>
 
 void DDA(int x1, int y1, int x2, int y2)
 {
@@ -17,6 +19,12 @@ void DDA(int x1, int y1, int x2, int y2)
     else
         steps = fabs(dy);
 
+    if (steps == 0)
+    {
+        putpixel(x1, y1, WHITE);
+        return;
+    }
+
     xInc = dx / steps;
     yInc = dy / steps;
 
@@ -25,7 +33,7 @@ void DDA(int x1, int y1, int x2, int y2)
 
     for (i = 0; i <= steps; i++)
     {
-        putpixel((int)x, (int)y, WHITE);
+        putpixel((int)std::round(x), (int)std::round(y), WHITE);
         x = x + xInc;
         y = y + yInc;
     }
@@ -33,31 +41,27 @@ void DDA(int x1, int y1, int x2, int y2)
 
 void Bresenham(int x1, int y1, int x2, int y2)
 {
-    int dx, dy, p;
-    int x, y;
+    int dx = std::abs(x2 - x1);
+    int dy = -std::abs(y2 - y1);
+    int sx = x1 < x2 ? 1 : -1;
+    int sy = y1 < y2 ? 1 : -1;
+    int error = dx + dy;
+    int x = x1, y = y1;
 
-    dx = abs(x2 - x1);
-    dy = abs(y2 - y1);
-
-    x = x1;
-    y = y1;
-
-    p = 2 * dy - dx;
-
-    while (x <= x2)
+    while (true)
     {
         putpixel(x, y, YELLOW);
-
-        x++;
-
-        if (p < 0)
+        if (x == x2 && y == y2) break;
+        int twiceError = 2 * error;
+        if (twiceError >= dy)
         {
-            p = p + 2 * dy;
+            error += dy;
+            x += sx;
         }
-        else
+        if (twiceError <= dx)
         {
-            y++;
-            p = p + 2 * dy - 2 * dx;
+            error += dx;
+            y += sy;
         }
     }
 }
