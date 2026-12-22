@@ -3,16 +3,21 @@
 
 int main()
 {
-    SavingsAccount savings(1001, "Kanika", 5000, 4.5);
-    CurrentAccount current(1002, "Lochan", 8000, 2000);
+    Account* accounts[2];
+    accounts[0] = new SavingsAccount(1001, "Kanika", 5000, 4.5);
+    accounts[1] = new CurrentAccount(1002, "Lochan", 8000, 2000);
+    double amounts[2] = {4600, 9000};
 
-    savings.deposit(1000);
-    savings.withdraw(500);
-    savings.display();
+    for (int i = 0; i < 2; ++i)
+    {
+        accounts[i]->withdraw(amounts[i]);
+        accounts[i]->display();
+    }
 
-    current.deposit(2000);
-    current.withdraw(1000);
-    current.display();
+    for (int i = 0; i < 2; ++i)
+    {
+        delete accounts[i];
+    }
 
     return 0;
 }

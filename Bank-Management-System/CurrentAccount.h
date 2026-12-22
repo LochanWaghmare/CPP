@@ -8,5 +8,6 @@ private:
 
 public:
     CurrentAccount(int no, std::string n, double bal, double limit);
-    void display() const;
+    void display() const override;
+    void withdraw(double amount) override;
 };

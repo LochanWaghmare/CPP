@@ -6,6 +6,8 @@ class Account
 private:
     int accNo;
     std::string name;
+
+protected:
     double balance;
 
 public:
@@ -13,7 +15,8 @@ public:
     int getAccNo() const;
     std::string getName() const;
     double getBalance() const;
-    void display() const;
+    virtual void display() const;
     void deposit(double amount);
-    void withdraw(double amount);
+    virtual void withdraw(double amount);
+    virtual ~Account() {}
 };

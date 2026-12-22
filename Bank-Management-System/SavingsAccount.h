@@ -8,5 +8,6 @@ private:
 
 public:
     SavingsAccount(int no, std::string n, double bal, double rate);
-    void display() const;
+    void display() const override;
+    void withdraw(double amount) override;
 };
