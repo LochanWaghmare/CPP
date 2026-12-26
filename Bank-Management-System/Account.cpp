@@ -41,20 +41,3 @@ void Account::deposit(double amount)
         std::cout << "Invalid amount. Deposit must be positive." << std::endl;
     }
 }
-
-void Account::withdraw(double amount)
-{
-    if (amount > 0 && amount <= balance)
-    {
-        balance -= amount;
-        std::cout << "Withdrawal successful. New balance: " << balance << std::endl;
-    }
-    else if (!(amount > 0))
-    {
-        std::cout << "Invalid amount. Withdrawal must be positive." << std::endl;
-    }
-    else
-    {
-        std::cout << "Insufficient balance." << std::endl;
-    }
-}

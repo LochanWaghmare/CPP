@@ -17,6 +17,6 @@ public:
     double getBalance() const;
     virtual void display() const;
     void deposit(double amount);
-    virtual void withdraw(double amount);
+    virtual void withdraw(double amount) = 0;
     virtual ~Account() {}
 };
